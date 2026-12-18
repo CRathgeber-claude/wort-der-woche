@@ -1,0 +1,29 @@
+<!-- Wort der Woche · Erich Kästner Gymnasium
+     Einfach in die Homepage einfügen. -->
+<div id="wdw" style="font-family:Arial,Helvetica,sans-serif;border-left:5px solid #d7761a;padding:12px 16px;background:#f7f7f5;border-radius:0 12px 12px 0;max-width:520px">
+  <div style="color:#5a5a5a;font-size:14px">Wort der Woche <span id="wdw-kw"></span></div>
+  <div id="wdw-wort" style="font-size:32px;font-weight:800;line-height:1.2">…</div>
+  <div id="wdw-ipa" style="color:#d7761a"></div>
+  <p id="wdw-bed" style="margin:8px 0;font-weight:600"></p>
+  <div id="wdw-syn" style="color:#5a5a5a;font-size:14px"></div>
+  <p id="wdw-bsp" style="font-style:italic;margin:8px 0 0"></p>
+  <a id="wdw-q" style="font-size:12px;color:#5a5a5a" target="_blank" rel="noopener">Quelle: Duden online</a>
+</div>
+<script>
+(function () {
+  var URL_JSON = "https://crathgeber-claude.github.io/wort-der-woche/wort-der-woche.json";
+  fetch(URL_JSON + "?t=" + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      function set(id, txt) { document.getElementById(id).textContent = txt; }
+      set("wdw-kw", "· KW " + d.kalenderwoche + "/" + d.jahr);
+      set("wdw-wort", d.wort);
+      set("wdw-ipa", d.lautschrift || "");
+      set("wdw-bed", d.bedeutung);
+      set("wdw-syn", "Synonyme: " + d.synonyme.join(", "));
+      set("wdw-bsp", "„" + d.beispiel + "“");
+      document.getElementById("wdw-q").href = d.quelle_link;
+    })
+    .catch(function () { document.getElementById("wdw").style.display = "none"; });
+})();
+</script>
