@@ -11,7 +11,7 @@
 </div>
 <script>
 (function () {
-  var URL_JSON = "https://crathgeber-claude.github.io/wort-der-woche/wort-der-woche.json";
+  var URL_JSON = "https://raw.githubusercontent.com/CRathgeber-claude/wort-der-woche/main/wort-der-woche.json";
   fetch(URL_JSON + "?t=" + Date.now())
     .then(function (r) { return r.json(); })
     .then(function (d) {

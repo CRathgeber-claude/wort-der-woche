@@ -1,7 +1,7 @@
 # Wort der Woche · Erich Kästner Gymnasium
 
 Das aktuelle Wort der Woche als JSON:
-https://crathgeber-claude.github.io/wort-der-woche/wort-der-woche.json
+https://raw.githubusercontent.com/CRathgeber-claude/wort-der-woche/main/wort-der-woche.json
 
 Die Datei wird jeden Sonntag automatisch mit dem neuen Wort überschrieben. Die Adresse bleibt gleich.
 
